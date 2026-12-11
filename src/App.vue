@@ -1,47 +1,45 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { nextTick, ref } from 'vue'
+import AppNavbar from '@/components/AppNavbar.vue'
+import CourseForm from '@/components/CourseForm.vue'
+import ResultSummary from '@/components/ResultSummary.vue'
+import WorkspaceTabs from '@/components/WorkspaceTabs.vue'
+import { Toaster } from '@/components/ui/sonner'
+
+const resultEl = ref<HTMLElement | null>(null)
+const highlighted = ref(false)
+let highlightTimer: number | undefined
+
+async function showResult() {
+  await nextTick()
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  resultEl.value?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  highlighted.value = true
+  window.clearTimeout(highlightTimer)
+  highlightTimer = window.setTimeout(() => (highlighted.value = false), 1400)
+}
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+  <AppNavbar />
+  <main class="mx-auto max-w-4xl space-y-8 px-4 py-8">
+    <div class="space-y-2">
+      <h1 class="text-[28px] leading-tight font-bold">Kalkulator Nilai Akhir Mahasiswa</h1>
+      <p class="text-muted-foreground max-w-xl">
+        Hitung nilai akhir, nilai huruf, dan status kelulusan mata kuliah sesuai bobot kurikulum
+        KKNI.
+      </p>
     </div>
-  </header>
 
-  <main>
-    <TheWelcome />
+    <div>
+      <WorkspaceTabs />
+      <div class="bg-card space-y-8 rounded-xl rounded-tl-none border p-5 sm:p-6">
+        <div ref="resultEl" class="scroll-mt-4">
+          <ResultSummary :highlighted="highlighted" />
+        </div>
+        <CourseForm @calculate="showResult" />
+      </div>
+    </div>
   </main>
+  <Toaster position="bottom-center" />
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>

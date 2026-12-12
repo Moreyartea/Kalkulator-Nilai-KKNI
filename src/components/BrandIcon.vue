@@ -1,14 +1,18 @@
+<script setup lang="ts">
+import { BRAND_CIRCLE, BRAND_STROKES, BRAND_STROKE_WIDTH } from '@/lib/brandIcon'
+</script>
+
 <template>
-  <svg viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="9" class="fill-primary" />
-    <path
-      d="M8 22V10l8 8 8-8v12"
+  <svg viewBox="0 0 50 50" aria-hidden="true">
+    <circle v-bind="BRAND_CIRCLE" class="fill-primary" />
+    <g
       fill="none"
-      class="stroke-primary-foreground"
-      stroke-width="3"
+      stroke="currentColor"
       stroke-linecap="round"
       stroke-linejoin="round"
-    />
-    <circle cx="24" cy="8" r="2.5" class="fill-secondary" />
+      :stroke-width="BRAND_STROKE_WIDTH"
+    >
+      <path v-for="d in BRAND_STROKES" :key="d" :d="d" />
+    </g>
   </svg>
 </template>

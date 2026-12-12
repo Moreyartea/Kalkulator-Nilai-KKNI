@@ -1,3 +1,4 @@
+import { BRAND_CIRCLE, BRAND_STROKES, BRAND_STROKE_WIDTH } from './brandIcon'
 import { describeGrade, getGrade } from './grade'
 import type { Calculation } from './kkni'
 
@@ -55,8 +56,6 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
   const MUTED = token('--muted-foreground')
   const BORDER = token('--border')
   const BRAND = token('--primary')
-  const BRAND_INK = token('--primary-foreground')
-  const ACCENT = token('--secondary')
   const GRADE = token(`--grade-${key}`)
   const GRADE_INK = token(`--grade-${key}-fg`)
 
@@ -64,25 +63,20 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
   ctx.fillRect(0, 0, SIZE, SIZE)
 
   // Brand
+  ctx.save()
+  ctx.translate(76, 70)
+  ctx.scale(1.4, 1.4)
   ctx.fillStyle = BRAND
-  roundRect(ctx, 80, 80, 56, 56, 16)
+  ctx.beginPath()
+  ctx.arc(BRAND_CIRCLE.cx, BRAND_CIRCLE.cy, BRAND_CIRCLE.r, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = BRAND_INK
-  ctx.lineWidth = 6
+  ctx.strokeStyle = INK
+  ctx.lineWidth = BRAND_STROKE_WIDTH
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  ctx.beginPath()
-  ctx.moveTo(95, 121)
-  ctx.lineTo(95, 98)
-  ctx.lineTo(108, 111)
-  ctx.lineTo(121, 98)
-  ctx.lineTo(121, 121)
-  ctx.stroke()
-  ctx.fillStyle = ACCENT
-  ctx.beginPath()
-  ctx.arc(126, 90, 5, 0, Math.PI * 2)
-  ctx.fill()
-  text(ctx, 'Nilaiku-KKNI', 156, 120, '600 30px', INK)
+  BRAND_STROKES.forEach((d) => ctx.stroke(new Path2D(d)))
+  ctx.restore()
+  text(ctx, 'Nilaiku-KKNI', 160, 122, '600 30px', INK)
 
   // Course
   text(ctx, courseName || 'Mata Kuliah', 80, 230, '600 44px', INK)

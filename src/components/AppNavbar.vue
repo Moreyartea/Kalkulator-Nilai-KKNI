@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import BrandIcon from './BrandIcon.vue'
 import SettingsPopover from './SettingsPopover.vue'
 
-const REPOSITORY_URL = 'https://github.com/Realitaa/Kalkulator-Nilai-KKNI'
+const REPOSITORY_URL = 'https://github.com/Moreyartea/Kalkulator-Nilai-KKNI'
 </script>
 
 <template>

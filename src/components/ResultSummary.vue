@@ -91,14 +91,16 @@ const status = computed(() => {
       </div>
 
       <div>
-        <Button variant="outline" size="sm" @click="showBreakdown = true">
+        <Button variant="outline" size="sm" @click="showBreakdown = true" class="w-full sm:w-fit">
           <ListChecks />Lihat rincian &amp; rumus
         </Button>
       </div>
     </div>
 
-    <div class="flex justify-end">
-      <Button :disabled="!calc.hasInput" @click="showShare = true"><Share2 />Bagikan hasil</Button>
+    <div class="sm:flex sm:justify-end mt-2 sm:mt-0">
+      <Button :disabled="!calc.hasInput" @click="showShare = true" class="w-full sm:w-fit"
+        ><Share2 />Bagikan hasil</Button
+      >
     </div>
 
     <BreakdownDialog v-model:open="showBreakdown" />

@@ -74,9 +74,6 @@ function onReset() {
         <h2 id="h-tr" class="flex items-center gap-2 text-xl leading-tight font-semibold">
           <span class="bg-section-tr h-5 w-1 rounded-full" aria-hidden="true" />
           Tugas rutin (TR)
-          <span class="text-muted-foreground text-sm font-normal"
-            >· {{ course.tr.length }} kolom</span
-          >
         </h2>
         <Button type="button" variant="outline" size="sm" @click="addTr"><Plus />Tambah TR</Button>
       </div>
@@ -116,6 +113,6 @@ function onReset() {
       </p>
     </section>
 
-    <Button type="submit"><Calculator />Hitung &amp; lihat hasil</Button>
+    <Button type="submit" class="w-full sm:w-fit"><Calculator />Hitung &amp; lihat hasil</Button>
   </form>
 </template>

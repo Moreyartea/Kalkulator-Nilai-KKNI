@@ -2,10 +2,10 @@ import { describeGrade, getGrade } from './grade'
 import type { Calculation } from './kkni'
 
 const SIZE = 1080
-const INK = '#292929'
-const MUTED = '#6b675c'
-const GOLD = '#e9c45f'
-const LAVENDER = '#b09be8'
+function token(name: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}
+
 const FONT = 'Poppins, system-ui, sans-serif'
 
 function roundRect(
@@ -50,15 +50,24 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
   if (!ctx) throw new Error('Canvas tidak didukung')
 
   const grade = getGrade(calc.finalScore)
+  const key = grade.letter.toLowerCase()
+  const INK = token('--foreground')
+  const MUTED = token('--muted-foreground')
+  const BORDER = token('--border')
+  const BRAND = token('--primary')
+  const BRAND_INK = token('--primary-foreground')
+  const ACCENT = token('--secondary')
+  const GRADE = token(`--grade-${key}`)
+  const GRADE_INK = token(`--grade-${key}-fg`)
 
-  ctx.fillStyle = '#f7f4ec'
+  ctx.fillStyle = token('--background')
   ctx.fillRect(0, 0, SIZE, SIZE)
 
   // Brand
-  ctx.fillStyle = GOLD
+  ctx.fillStyle = BRAND
   roundRect(ctx, 80, 80, 56, 56, 16)
   ctx.fill()
-  ctx.strokeStyle = INK
+  ctx.strokeStyle = BRAND_INK
   ctx.lineWidth = 6
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
@@ -69,7 +78,7 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
   ctx.lineTo(121, 98)
   ctx.lineTo(121, 121)
   ctx.stroke()
-  ctx.fillStyle = LAVENDER
+  ctx.fillStyle = ACCENT
   ctx.beginPath()
   ctx.arc(126, 90, 5, 0, Math.PI * 2)
   ctx.fill()
@@ -81,23 +90,23 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
 
   // Score + grade
   text(ctx, calc.finalScore.toFixed(2), 80, 450, '700 150px', INK)
-  ctx.fillStyle = grade.pass ? GOLD : '#c4443a'
+  ctx.fillStyle = GRADE
   roundRect(ctx, 760, 320, 240, 180, 28)
   ctx.fill()
-  text(ctx, grade.letter, 880, 450, '700 120px', grade.pass ? INK : '#ffffff', 'center')
+  text(ctx, grade.letter, 880, 450, '700 120px', GRADE_INK, 'center')
   text(ctx, describeGrade(grade), 80, 520, '500 28px', MUTED)
 
   // Progress
   const barY = 570
-  ctx.fillStyle = '#e2dcc9'
+  ctx.fillStyle = BORDER
   roundRect(ctx, 80, barY, 920, 16, 8)
   ctx.fill()
-  ctx.fillStyle = grade.pass ? GOLD : '#c4443a'
+  ctx.fillStyle = GRADE
   roundRect(ctx, 80, barY, Math.max(16, (920 * Math.min(100, calc.finalScore)) / 100), 16, 8)
   ctx.fill()
 
   // Breakdown
-  ctx.strokeStyle = '#e2dcc9'
+  ctx.strokeStyle = BORDER
   ctx.lineWidth = 2
   ctx.beginPath()
   ctx.moveTo(80, 650)

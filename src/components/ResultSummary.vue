@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { ListChecks, Share2 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { useWorkspace } from '@/composables/useWorkspace'
-import { GRADES, PASS_THRESHOLD, describeGrade, getGrade } from '@/lib/grade'
+import { GRADES, PASS_THRESHOLD, describeGrade, getGrade, type GradeLetter } from '@/lib/grade'
 import BreakdownDialog from './BreakdownDialog.vue'
 import GradeStrip from './GradeStrip.vue'
 import ShareDialog from './ShareDialog.vue'
@@ -14,6 +14,13 @@ const { calculation: calc } = useWorkspace()
 const grade = computed(() => getGrade(calc.value.finalScore))
 const percent = computed(() => Math.min(100, Math.max(0, calc.value.finalScore)))
 const markers = GRADES.filter((g) => g.min > 0)
+
+const FILL: Record<GradeLetter, string> = {
+  A: 'bg-grade-a',
+  B: 'bg-grade-b',
+  C: 'bg-grade-c',
+  E: 'bg-grade-e',
+}
 
 const showBreakdown = ref(false)
 const showShare = ref(false)
@@ -57,7 +64,7 @@ const status = computed(() => {
         >
           <div
             class="h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none"
-            :class="calc.hasInput && !grade.pass ? 'bg-destructive' : 'bg-primary'"
+            :class="FILL[grade.letter]"
             :style="{ width: `${percent}%` }"
           />
         </div>

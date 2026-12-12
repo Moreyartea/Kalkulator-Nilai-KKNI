@@ -17,7 +17,7 @@ const { courses, activeId, addCourse, closeCourse } = useWorkspace()
         <div v-for="course in courses" :key="course.id" class="group relative">
           <TabsTrigger
             :value="course.id"
-            class="data-[state=active]:bg-card data-[state=active]:border-border data-[state=active]:text-foreground text-muted-foreground h-9 max-w-48 justify-start rounded-b-none rounded-t-lg border-b-0 pr-8 pl-3 data-[state=active]:shadow-none"
+            class="bg-muted/70 data-[state=active]:border-t-tab-accent data-[state=active]:border-t-[3px] data-[state=active]:bg-card data-[state=active]:border-border data-[state=active]:text-foreground text-muted-foreground h-9 max-w-48 justify-start rounded-b-none rounded-t-lg border-b-0 pr-8 pl-3 data-[state=active]:shadow-none"
           >
             <span class="truncate">{{ course.name || 'Tanpa nama' }}</span>
           </TabsTrigger>

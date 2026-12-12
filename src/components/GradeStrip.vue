@@ -13,10 +13,10 @@ const activeIndex = computed(() => GRADES.findIndex((g) => g.letter === props.ac
 const offset = computed(() => width.value / 2 - (activeIndex.value + 0.5) * ITEM_WIDTH)
 
 const ACTIVE_STYLE: Record<GradeLetter, string> = {
-  A: 'bg-primary text-primary-foreground',
-  B: 'bg-primary/75 text-primary-foreground',
-  C: 'bg-primary/50 text-foreground',
-  E: 'bg-destructive/15 text-destructive',
+  A: 'bg-grade-a text-grade-a-fg',
+  B: 'bg-grade-b text-grade-b-fg',
+  C: 'bg-grade-c text-grade-c-fg',
+  E: 'bg-grade-e text-grade-e-fg',
 }
 
 function opacityFor(index: number): number {

@@ -21,16 +21,17 @@ async function showResult() {
 </script>
 
 <template>
-  <AppNavbar />
-  <main class="mx-auto max-w-4xl space-y-8 px-4 py-8">
-    <div class="space-y-2">
+  <div class="bg-hero">
+    <AppNavbar />
+    <div class="mx-auto max-w-4xl space-y-2 px-4 pt-8 pb-12">
       <h1 class="text-[28px] leading-tight font-bold">Kalkulator Nilai Akhir Mahasiswa</h1>
       <p class="text-muted-foreground max-w-xl">
         Hitung nilai akhir, nilai huruf, dan status kelulusan mata kuliah sesuai bobot kurikulum
         KKNI.
       </p>
     </div>
-
+  </div>
+  <main class="mx-auto -mt-6 max-w-4xl space-y-8 px-4 pb-8">
     <div>
       <WorkspaceTabs />
       <div class="bg-card space-y-8 rounded-xl rounded-tl-none border p-5 sm:p-6">

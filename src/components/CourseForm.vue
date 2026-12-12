@@ -56,7 +56,9 @@ function onReset() {
     </div>
 
     <section class="space-y-3" aria-labelledby="h-main">
-      <h2 id="h-main" class="text-xl leading-tight font-semibold">Nilai utama</h2>
+      <h2 id="h-main" class="flex items-center gap-2 text-xl leading-tight font-semibold">
+        <span class="bg-section-main h-5 w-1 rounded-full" aria-hidden="true" />Nilai utama
+      </h2>
       <div :class="GRID">
         <ScoreField
           v-for="field in mainFields"
@@ -69,7 +71,8 @@ function onReset() {
 
     <section class="space-y-3" aria-labelledby="h-tr">
       <div class="flex items-center justify-between gap-2">
-        <h2 id="h-tr" class="text-xl leading-tight font-semibold">
+        <h2 id="h-tr" class="flex items-center gap-2 text-xl leading-tight font-semibold">
+          <span class="bg-section-tr h-5 w-1 rounded-full" aria-hidden="true" />
           Tugas rutin (TR)
           <span class="text-muted-foreground text-sm font-normal"
             >· {{ course.tr.length }} kolom</span
@@ -97,7 +100,9 @@ function onReset() {
     </section>
 
     <section class="space-y-3" aria-labelledby="h-f4">
-      <h2 id="h-f4" class="text-xl leading-tight font-semibold">Tugas khusus (F4)</h2>
+      <h2 id="h-f4" class="flex items-center gap-2 text-xl leading-tight font-semibold">
+        <span class="bg-section-f4 h-5 w-1 rounded-full" aria-hidden="true" />Tugas khusus (F4)
+      </h2>
       <div :class="GRID">
         <ScoreField
           v-for="field in specialFields"

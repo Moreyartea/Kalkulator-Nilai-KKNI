@@ -4,11 +4,11 @@ name: Nilaiku-KKNI
 description: Visual design guidelines for Nilaiku-KKNI.
 
 colors:
-  primary: "#E9C45F"
-  secondary: "#B09BE8"
-  background: "#F7F4EC"
+  primary: "#BFAFF2"
+  secondary: "#009379"
+  background: "#FAF9FE"
   surface: "#FFFFFF"
-  text: "#292929"
+  text: "#1D2321"
 
 typography:
   body:
@@ -51,12 +51,14 @@ Nilaiku-KKNI is a student-facing academic grade calculator. Its visual identity 
 
 # Colors
 
-- **Warm Cream** (`#F7F4EC`): page background.
-- **Charcoal** (`#292929`): primary text and dark surfaces.
-- **Muted Gold** (`#E9C45F`): primary accent and key actions.
-- **Soft Lavender** (`#B09BE8`): secondary accent.
+- **Teal** (`#009379`): primary accent, key actions, active tab, grade A, "Nilai utama" marker.
+- **Royal Blue** (`#3366FF`): grade B and "Tugas rutin" marker.
+- **Soft Yellow** (`#FFDF90`): grade C and soft highlights.
+- **Coral** (`#FF6250`): grade E (fail) and destructive states.
+- **Lavender** (`#BFAFF2`): secondary accent and "Tugas khusus" marker.
+- **Grey** (`#C4C4C4`): input borders. The hero band is a light teal tint.
 
-Use gold as the dominant accent and lavender sparingly. Use charcoal text on gold surfaces to maintain contrast.
+Use the primary accent for actions and active states; distinguish grades by their own color. Keep text on colored surfaces at readable contrast.
 
 Support light and dark themes. Preserve the same color identity while adapting backgrounds, surfaces, text, borders, and muted colors.
 

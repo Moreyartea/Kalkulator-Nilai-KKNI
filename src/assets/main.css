@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-hero: var(--hero);
+  --color-tab-accent: var(--tab-accent);
+  --color-section-main: var(--section-main);
+  --color-section-tr: var(--section-tr);
+  --color-section-f4: var(--section-f4);
+  --color-grade-a: var(--grade-a);
+  --color-grade-a-fg: var(--grade-a-fg);
+  --color-grade-b: var(--grade-b);
+  --color-grade-b-fg: var(--grade-b-fg);
+  --color-grade-c: var(--grade-c);
+  --color-grade-c-fg: var(--grade-c-fg);
+  --color-grade-e: var(--grade-e);
+  --color-grade-e-fg: var(--grade-e-fg);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+:root {
+  --radius: 10px;
+  --background: color-mix(in oklab, #bfaff2 10%, #ffffff);
+  --foreground: #1d2321;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: #bfaff2;
+  --primary-foreground: #1d2321;
+  --secondary: #009379;
+  --secondary-foreground: #ffffff;
+  --muted: #f1eff8;
+  --muted-foreground: #5f5b70;
+  --accent: color-mix(in oklab, #ffdf90 45%, #ffffff);
+  --accent-foreground: #1d2321;
+  --destructive: #e5412f;
+  --success: #00785f;
+  --border: color-mix(in oklab, #c4c4c4 55%, #ffffff);
+  --input: #c4c4c4;
+  --ring: #3366ff;
+  --hero: color-mix(in oklab, #bfaff2 50%, #ffffff);
+  --tab-accent: #009379;
+  --section-main: #009379;
+  --section-tr: #bfaff2;
+  --section-f4: #ff6250;
+  --grade-a: #ffdf90;
+  --grade-a-fg: #1d2321;
+  --grade-b: #009379;
+  --grade-b-fg: #ffffff;
+  --grade-c: #3366ff;
+  --grade-c-fg: #ffffff;
+  --grade-e: #ff6250;
+  --grade-e-fg: #1d2321;
+}
+
+.dark {
+  --background: #15141c;
+  --foreground: #eeedf6;
+  --card: #1d1c27;
+  --popover: #252432;
+  --primary: #bfaff2;
+  --primary-foreground: #1d2321;
+  --secondary: #009379;
+  --secondary-foreground: #ffffff;
+  --muted: #272634;
+  --muted-foreground: #a4a1b8;
+  --accent: #3a3626;
+  --accent-foreground: #eeedf6;
+  --destructive: #ff6250;
+  --success: #3fd0ae;
+  --border: #2f2e3e;
+  --input: #3b3a4c;
+  --ring: #bfaff2;
+  --hero: color-mix(in oklab, #bfaff2 20%, #15141c);
+  --tab-accent: #009379;
+  --section-main: #009379;
+  --section-tr: #bfaff2;
+  --section-f4: #ff6250;
+  --grade-a: #ffdf90;
+  --grade-a-fg: #1d2321;
+  --grade-b: #009379;
+  --grade-b-fg: #ffffff;
+  --grade-c: #3366ff;
+  --grade-c-fg: #ffffff;
+  --grade-e: #ff6250;
+  --grade-e-fg: #1d2321;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

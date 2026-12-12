@@ -1,4 +1,27 @@
+<div align="center">
+
+<img src="public/favicon.svg" alt="ProcessQueue Scheduler" width="96" />
+
 # Nilaiku-KKNI
+
+Kalkulator Nilai Akhir Mahasiswa
+
+<a href="https://vuejs.org/">
+  <img src="https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white" alt="Vue 3" />
+</a>
+<a href="https://www.typescriptlang.org/">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+</a>
+<a href="https://vite.dev/">
+  <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" />
+</a>
+<a href="LICENSE">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" />
+</a>
+
+</div>
+
+## Tentang
 
 Kalkulator nilai akhir mahasiswa berdasarkan bobot kurikulum KKNI. Menghitung Nilai Akhir (NA), nilai huruf, predikat, dan status kelulusan secara real-time, langsung di browser tanpa backend.
 
@@ -20,13 +43,13 @@ Vue 3 (Composition API, `<script setup>`), TypeScript strict, Vite, Tailwind CSS
 
 ## Struktur
 
-| Path | Isi |
-| --- | --- |
-| `src/lib/kkni.ts`, `src/lib/grade.ts` | Logika perhitungan dan konversi nilai (diuji dengan Vitest) |
-| `src/lib/course.ts` | Model mata kuliah, data demo, ringkasan teks |
-| `src/lib/shareCard.ts`, `src/lib/brandIcon.ts` | Kartu PNG dan geometri ikon brand |
-| `src/composables/` | State workspace (tab, persistensi) dan tema |
-| `src/components/` | Komponen aplikasi; `ui/` adalah komponen shadcn-vue |
+| Path                                           | Isi                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------- |
+| `src/lib/kkni.ts`, `src/lib/grade.ts`          | Logika perhitungan dan konversi nilai (diuji dengan Vitest) |
+| `src/lib/course.ts`                            | Model mata kuliah, data demo, ringkasan teks                |
+| `src/lib/shareCard.ts`, `src/lib/brandIcon.ts` | Kartu PNG dan geometri ikon brand                           |
+| `src/composables/`                             | State workspace (tab, persistensi) dan tema                 |
+| `src/components/`                              | Komponen aplikasi; `ui/` adalah komponen shadcn-vue         |
 
 ## Pengembangan
 

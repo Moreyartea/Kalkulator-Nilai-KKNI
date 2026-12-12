@@ -10,7 +10,7 @@ const REPOSITORY_URL = 'https://github.com/Realitaa/Kalkulator-Nilai-KKNI'
   <header class="border-b">
     <nav class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
       <a href="/" class="flex items-center gap-2 font-semibold">
-        <BrandIcon class="size-7" />
+        <BrandIcon class="size-9" />
         Nilaiku-KKNI
       </a>
       <div class="flex items-center gap-1">

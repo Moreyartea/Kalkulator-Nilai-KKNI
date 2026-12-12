@@ -1,4 +1,10 @@
-import { BRAND_CIRCLE, BRAND_STROKES, BRAND_STROKE_WIDTH } from './brandIcon'
+import {
+  BRAND_ARCS,
+  BRAND_CIRCLE,
+  BRAND_GLYPH,
+  BRAND_GLYPH_COLOR,
+  BRAND_STROKE_WIDTH,
+} from './brandIcon'
 import { describeGrade, getGrade } from './grade'
 import type { Calculation } from './kkni'
 
@@ -70,11 +76,13 @@ export async function renderShareCard(courseName: string, calc: Calculation): Pr
   ctx.beginPath()
   ctx.arc(BRAND_CIRCLE.cx, BRAND_CIRCLE.cy, BRAND_CIRCLE.r, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = INK
   ctx.lineWidth = BRAND_STROKE_WIDTH
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
-  BRAND_STROKES.forEach((d) => ctx.stroke(new Path2D(d)))
+  ctx.strokeStyle = INK
+  ctx.stroke(new Path2D(BRAND_ARCS))
+  ctx.strokeStyle = BRAND_GLYPH_COLOR
+  ctx.stroke(new Path2D(BRAND_GLYPH))
   ctx.restore()
   text(ctx, 'Nilaiku-KKNI', 160, 122, '600 30px', INK)
 

@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { BRAND_CIRCLE, BRAND_STROKES, BRAND_STROKE_WIDTH } from '@/lib/brandIcon'
+import {
+  BRAND_ARCS,
+  BRAND_CIRCLE,
+  BRAND_GLYPH,
+  BRAND_GLYPH_COLOR,
+  BRAND_STROKE_WIDTH,
+} from '@/lib/brandIcon'
 </script>
 
 <template>
@@ -7,12 +13,12 @@ import { BRAND_CIRCLE, BRAND_STROKES, BRAND_STROKE_WIDTH } from '@/lib/brandIcon
     <circle v-bind="BRAND_CIRCLE" class="fill-primary" />
     <g
       fill="none"
-      stroke="currentColor"
       stroke-linecap="round"
       stroke-linejoin="round"
       :stroke-width="BRAND_STROKE_WIDTH"
     >
-      <path v-for="d in BRAND_STROKES" :key="d" :d="d" />
+      <path :d="BRAND_ARCS" stroke="currentColor" />
+      <path :d="BRAND_GLYPH" :stroke="BRAND_GLYPH_COLOR" />
     </g>
   </svg>
 </template>

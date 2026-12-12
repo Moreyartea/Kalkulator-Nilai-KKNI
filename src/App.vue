@@ -21,7 +21,7 @@ async function showResult() {
 </script>
 
 <template>
-  <div class="bg-hero">
+  <div class="from-hero to-background bg-linear-to-b">
     <AppNavbar />
     <div class="mx-auto max-w-4xl space-y-2 px-4 pt-8 pb-12">
       <h1 class="text-[28px] leading-tight font-bold">Kalkulator Nilai Akhir Mahasiswa</h1>

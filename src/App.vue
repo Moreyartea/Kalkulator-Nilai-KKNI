@@ -5,6 +5,7 @@ import CourseForm from '@/components/CourseForm.vue'
 import ResultSummary from '@/components/ResultSummary.vue'
 import WorkspaceTabs from '@/components/WorkspaceTabs.vue'
 import { Toaster } from '@/components/ui/sonner'
+import 'vue-sonner/style.css'
 
 const resultEl = ref<HTMLElement | null>(null)
 const highlighted = ref(false)
@@ -42,5 +43,5 @@ async function showResult() {
       </div>
     </div>
   </main>
-  <Toaster position="bottom-center" />
+  <Toaster position="top-center" rich-colors />
 </template>

@@ -1,56 +1,45 @@
-# vue-project
+# Nilaiku-KKNI
 
-This template should help get you started developing with Vue 3 in Vite.
+Kalkulator nilai akhir mahasiswa berdasarkan bobot kurikulum KKNI. Menghitung Nilai Akhir (NA), nilai huruf, predikat, dan status kelulusan secara real-time, langsung di browser tanpa backend.
 
-## Recommended IDE Setup
+- Persyaratan fungsional: [FRS.md](FRS.md)
+- Panduan desain visual dan interaksi: [DESIGN.md](DESIGN.md)
+- Panduan untuk agen/kontributor: [AGENTS.md](AGENTS.md)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Fitur
 
-This project replaces its workspace TypeScript package with [typescript-native-bridge](https://github.com/johnsoncodehk/typescript-native-bridge). Command-line tools use the bridge automatically. To use it in VS Code after installing dependencies, accept the prompt to use the workspace TypeScript version. If the prompt does not appear, run **TypeScript: Select TypeScript Version** and choose **Use Workspace Version**.
+- Beberapa mata kuliah dalam tab, tersimpan otomatis di `localStorage`.
+- Kehadiran, UTS, UAS, Tugas Rutin (kolom dinamis), serta CBR, CJR, PKSEID, MR, dan PR. Komponen yang kosong tidak dihitung dan bobotnya dinormalisasi ulang.
+- Rincian perhitungan dan rumus, serta salin ringkasan teks.
+- Bagikan hasil sebagai kartu PNG (Web Share API, salin, atau unduh).
+- Tema terang dan gelap.
 
-## Recommended Browser Setup
+## Teknologi
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Vue 3 (Composition API, `<script setup>`), TypeScript strict, Vite, Tailwind CSS, shadcn-vue (reka-ui), Lucide, Vitest, Oxlint, Oxfmt, dan ESLint.
 
-## Type Support for `.vue` Imports in TS
+## Struktur
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+| Path | Isi |
+| --- | --- |
+| `src/lib/kkni.ts`, `src/lib/grade.ts` | Logika perhitungan dan konversi nilai (diuji dengan Vitest) |
+| `src/lib/course.ts` | Model mata kuliah, data demo, ringkasan teks |
+| `src/lib/shareCard.ts`, `src/lib/brandIcon.ts` | Kartu PNG dan geometri ikon brand |
+| `src/composables/` | State workspace (tab, persistensi) dan tema |
+| `src/components/` | Komponen aplikasi; `ui/` adalah komponen shadcn-vue |
 
-## Customize configuration
+## Pengembangan
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Membutuhkan Node `^22.18.0` atau `>=24.12.0` dan pnpm.
 
 ```sh
 pnpm install
+pnpm dev           # server pengembangan
+pnpm test:unit     # unit test (Vitest)
+pnpm type-check    # pengecekan tipe (vue-tsc)
+pnpm lint          # Oxlint + ESLint (dengan --fix)
+pnpm format        # Oxfmt pada src/
+pnpm build         # type-check lalu build produksi
 ```
 
-### Compile and Hot-Reload for Development
-
-```sh
-pnpm dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+Proyek ini mengganti paket TypeScript dengan [typescript-native-bridge](https://github.com/johnsoncodehk/typescript-native-bridge). Di VS Code, pilih **TypeScript: Select TypeScript Version** lalu **Use Workspace Version** setelah instalasi, dan pakai ekstensi [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar).

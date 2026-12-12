@@ -28,7 +28,7 @@ Read both before implementing relevant changes. Do not duplicate their contents 
 
 ## Verification
 
-Before completing a task:
+Before completing a task (`pnpm lint`, `pnpm format`, `pnpm type-check`, and `pnpm test:unit -- --run` are the commands; `pnpm lint` runs both Oxlint and ESLint):
 
 - Run the relevant lint and formatting checks.
 - Run TypeScript type-checking.
